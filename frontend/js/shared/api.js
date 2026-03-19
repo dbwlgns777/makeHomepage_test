@@ -1,60 +1,60 @@
-const API_BASE = 'http://localhost:8080/api';
+const JH_gv_API_BASE = 'http://localhost:8080/api';
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE}${path}`, options);
-  const text = await response.text();
-  const data = text ? JSON.parse(text) : null;
-  if (!response.ok) {
-    throw new Error(data?.message || '요청 처리 중 오류가 발생했습니다.');
-  }
-  return data;
+async function request(JH_lv_path, JH_lv_options = {}) {
+ const JH_lv_response = await fetch(`${JH_gv_API_BASE}${JH_lv_path}`, JH_lv_options);
+ const JH_lv_text = await JH_lv_response.text();
+ const JH_lv_data = JH_lv_text ? JSON.parse(JH_lv_text) : null;
+ if (!JH_lv_response.ok) {
+  throw new Error(JH_lv_data?.message || '요청 처리 중 오류가 발생했습니다.');
+ }
+ return JH_lv_data;
 }
 
 export function getSiteConfig() {
-  return request('/public/site-config');
+ return request('/public/site-config');
 }
 
-export function adminLogin(username, password) {
-  return request('/admin/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password }),
-  });
+export function adminLogin(JH_lv_username, JH_lv_password) {
+ return request('/admin/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username: JH_lv_username, password: JH_lv_password }),
+ });
 }
 
-export function getAdminConfig(token) {
-  return request('/admin/site-config', {
-    headers: { 'X-Admin-Token': token },
-  });
+export function getAdminConfig(JH_lv_token) {
+ return request('/admin/site-config', {
+  headers: { 'X-Admin-Token': JH_lv_token },
+ });
 }
 
-export function createCategory(token, payload) {
-  return request('/admin/categories', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
-    body: JSON.stringify(payload),
-  });
+export function createCategory(JH_lv_token, JH_lv_payload) {
+ return request('/admin/categories', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'X-Admin-Token': JH_lv_token },
+  body: JSON.stringify(JH_lv_payload),
+ });
 }
 
-export function updateCategory(token, id, payload) {
-  return request(`/admin/categories/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
-    body: JSON.stringify(payload),
-  });
+export function updateCategory(JH_lv_token, JH_lv_id, JH_lv_payload) {
+ return request(`/admin/categories/${JH_lv_id}`, {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json', 'X-Admin-Token': JH_lv_token },
+  body: JSON.stringify(JH_lv_payload),
+ });
 }
 
-export function removeCategory(token, id) {
-  return request(`/admin/categories/${id}`, {
-    method: 'DELETE',
-    headers: { 'X-Admin-Token': token },
-  });
+export function removeCategory(JH_lv_token, JH_lv_id) {
+ return request(`/admin/categories/${JH_lv_id}`, {
+  method: 'DELETE',
+  headers: { 'X-Admin-Token': JH_lv_token },
+ });
 }
 
-export function updatePage(token, pageKey, payload) {
-  return request(`/admin/pages/${pageKey}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
-    body: JSON.stringify(payload),
-  });
+export function updatePage(JH_lv_token, JH_lv_pageKey, JH_lv_payload) {
+ return request(`/admin/pages/${JH_lv_pageKey}`, {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json', 'X-Admin-Token': JH_lv_token },
+  body: JSON.stringify(JH_lv_payload),
+ });
 }

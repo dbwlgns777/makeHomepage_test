@@ -7,33 +7,33 @@ import com.testsite.homepage.repository.SiteRepository;
 import java.sql.SQLException;
 
 public class SiteService {
-    private final SiteRepository siteRepository;
+ private final SiteRepository JH_gv_siteRepository;
 
-    public SiteService(SiteRepository siteRepository) {
-        this.siteRepository = siteRepository;
-    }
+ public SiteService(SiteRepository JH_lv_siteRepository) {
+  JH_gv_siteRepository = JH_lv_siteRepository;
+ }
 
-    public SiteConfig getSiteConfig() throws SQLException {
-        return siteRepository.getSiteConfig();
-    }
+ public SiteConfig getSiteConfig() throws SQLException {
+  return JH_gv_siteRepository.getSiteConfig();
+ }
 
-    public PageContent getPage(String pageKey) throws SQLException {
-        return siteRepository.getPage(pageKey);
-    }
+ public PageContent getPage(String JH_lv_pageKey) throws SQLException {
+  return JH_gv_siteRepository.getPage(JH_lv_pageKey);
+ }
 
-    public NavCategory createCategory(String slug, String label, String description, int sortOrder, boolean visible) throws SQLException {
-        return siteRepository.createCategory(slug, label, description, sortOrder, visible);
-    }
+ public NavCategory createCategory(String JH_lv_slug, String JH_lv_label, String JH_lv_description, int JH_lv_sortOrder, boolean JH_lv_visible) throws SQLException {
+  return JH_gv_siteRepository.createCategory(JH_lv_slug, JH_lv_label, JH_lv_description, JH_lv_sortOrder, JH_lv_visible);
+ }
 
-    public NavCategory updateCategory(long id, String slug, String label, String description, int sortOrder, boolean visible) throws SQLException {
-        return siteRepository.updateCategory(id, slug, label, description, sortOrder, visible);
-    }
+ public NavCategory updateCategory(long JH_lv_id, String JH_lv_slug, String JH_lv_label, String JH_lv_description, int JH_lv_sortOrder, boolean JH_lv_visible) throws SQLException {
+  return JH_gv_siteRepository.updateCategory(JH_lv_id, JH_lv_slug, JH_lv_label, JH_lv_description, JH_lv_sortOrder, JH_lv_visible);
+ }
 
-    public void deleteCategory(long id) throws SQLException {
-        siteRepository.deleteCategory(id);
-    }
+ public void deleteCategory(long JH_lv_id) throws SQLException {
+  JH_gv_siteRepository.deleteCategory(JH_lv_id);
+ }
 
-    public PageContent updatePage(String pageKey, String title, String subtitle, String body, String imageUrl, String highlight) throws SQLException {
-        return siteRepository.updatePage(pageKey, title, subtitle, body, imageUrl, highlight);
-    }
+ public PageContent updatePage(String JH_lv_pageKey, String JH_lv_title, String JH_lv_subtitle, String JH_lv_body, String JH_lv_imageUrl, String JH_lv_highlight) throws SQLException {
+  return JH_gv_siteRepository.updatePage(JH_lv_pageKey, JH_lv_title, JH_lv_subtitle, JH_lv_body, JH_lv_imageUrl, JH_lv_highlight);
+ }
 }

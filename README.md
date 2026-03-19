@@ -14,7 +14,7 @@
 백엔드는 **Temurin OpenJDK 17 호환**을 기준으로 작성했고, **MySQL 8**에서 직접 CRUD하는 JDBC 구조로 구성했습니다.
 
 ## 구성
-- `backend`: JDK 17 + JDBC + MySQL 8 API 서버
+- `backend`: JDK 17 + Gradle + JDBC + MySQL 8 API 서버
 - `frontend`: 사용자용 화면과 관리자용 화면을 분리한 정적 모듈 구조
   - `index.html`: 사용자 홈페이지
   - `admin.html`: 관리자 페이지
@@ -94,12 +94,16 @@
 ### 2) 백엔드 실행
 ```bash
 cd backend
-mkdir -p out
-javac --release 17 -d out $(find src -name '*.java')
-java -cp "out:lib/mysql-connector-j.jar" com.testsite.homepage.AppServer
+gradle run
 ```
 
-> 참고: 런타임에는 MySQL JDBC 드라이버(`mysql-connector-j`)가 classpath에 필요합니다.
+### 2-1) 백엔드 빌드
+```bash
+cd backend
+gradle build
+```
+
+> 참고: MySQL JDBC 드라이버는 `build.gradle`의 Gradle 의존성으로 관리됩니다.
 
 ### 3) 프론트엔드 실행
 정적 파일 서버만 있으면 됩니다. 예:
@@ -115,3 +119,19 @@ python3 -m http.server 4173
 ## 기본 관리자 계정
 - ID: `admin`
 - PW: `test1234!`
+
+
+## VS Code에서 Run 버튼이 안 보였던 이유
+이 프로젝트는 처음에 Gradle/Maven 프로젝트 메타데이터가 없어서 VS Code가 Java 프로젝트와 메인 클래스를 자동 인식하지 못할 가능성이 있었습니다.
+
+이번 수정에서 아래처럼 Gradle 기준으로 정리했습니다.
+- `backend/build.gradle`: MySQL JDBC 의존성과 `application` 메인 클래스 설정 추가
+- `backend/settings.gradle`: Gradle 프로젝트명 추가
+- `.vscode/settings.json`: Gradle 프로젝트 자동 반영 설정 추가
+- `.vscode/launch.json`: `com.testsite.homepage.AppServer` 실행 설정 추가
+
+그래도 Run 버튼이 안 보이면 다음을 확인해 주세요.
+1. VS Code에 **Extension Pack for Java**가 설치되어 있는지
+2. 워크스페이스 루트를 `/workspace/makeHomepage_test` 전체로 열었는지
+3. `Gradle for Java` / Java 확장이 Gradle 프로젝트를 정상 import 했는지
+4. JDK가 VS Code에서 정상 인식되는지

@@ -6,18 +6,18 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectionFactory {
-    static {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException ignored) {
-        }
-    }
+ static {
+  try {
+   Class.forName("com.mysql.cj.jdbc.Driver");
+  } catch (ClassNotFoundException JH_lv_exception) {
+  }
+ }
 
-    public Connection openRootConnection() throws SQLException {
-        return DriverManager.getConnection(DatabaseConfig.rootJdbcUrl(), DatabaseConfig.USERNAME, DatabaseConfig.PASSWORD);
-    }
+ public Connection openRootConnection() throws SQLException {
+  return DriverManager.getConnection(DatabaseConfig.rootJdbcUrl(), DatabaseConfig.JH_gv_USERNAME, DatabaseConfig.JH_gv_PASSWORD);
+ }
 
-    public Connection openSchemaConnection() throws SQLException {
-        return DriverManager.getConnection(DatabaseConfig.schemaJdbcUrl(), DatabaseConfig.USERNAME, DatabaseConfig.PASSWORD);
-    }
+ public Connection openSchemaConnection() throws SQLException {
+  return DriverManager.getConnection(DatabaseConfig.schemaJdbcUrl(), DatabaseConfig.JH_gv_USERNAME, DatabaseConfig.JH_gv_PASSWORD);
+ }
 }

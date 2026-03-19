@@ -1,37 +1,70 @@
 package com.testsite.homepage.model;
 
-import java.io.Serializable;
+public class NavCategory {
+ private long JH_gv_id;
+ private String JH_gv_slug;
+ private String JH_gv_label;
+ private String JH_gv_description;
+ private int JH_gv_sortOrder;
+ private boolean JH_gv_visible;
 
-public class NavCategory implements Serializable {
-    private long id;
-    private String slug;
-    private String label;
-    private String description;
-    private int sortOrder;
-    private boolean visible;
+ public NavCategory() {
+ }
 
-    public NavCategory() {
-    }
+ public NavCategory(long JH_lv_id, String JH_lv_slug, String JH_lv_label, String JH_lv_description, int JH_lv_sortOrder, boolean JH_lv_visible) {
+  JH_gv_id = JH_lv_id;
+  JH_gv_slug = JH_lv_slug;
+  JH_gv_label = JH_lv_label;
+  JH_gv_description = JH_lv_description;
+  JH_gv_sortOrder = JH_lv_sortOrder;
+  JH_gv_visible = JH_lv_visible;
+ }
 
-    public NavCategory(long id, String slug, String label, String description, int sortOrder, boolean visible) {
-        this.id = id;
-        this.slug = slug;
-        this.label = label;
-        this.description = description;
-        this.sortOrder = sortOrder;
-        this.visible = visible;
-    }
+ public long getId() {
+  return JH_gv_id;
+ }
 
-    public long getId() { return id; }
-    public void setId(long id) { this.id = id; }
-    public String getSlug() { return slug; }
-    public void setSlug(String slug) { this.slug = slug; }
-    public String getLabel() { return label; }
-    public void setLabel(String label) { this.label = label; }
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-    public int getSortOrder() { return sortOrder; }
-    public void setSortOrder(int sortOrder) { this.sortOrder = sortOrder; }
-    public boolean isVisible() { return visible; }
-    public void setVisible(boolean visible) { this.visible = visible; }
+ public void setId(long JH_lv_id) {
+  JH_gv_id = JH_lv_id;
+ }
+
+ public String getSlug() {
+  return JH_gv_slug;
+ }
+
+ public void setSlug(String JH_lv_slug) {
+  JH_gv_slug = JH_lv_slug;
+ }
+
+ public String getLabel() {
+  return JH_gv_label;
+ }
+
+ public void setLabel(String JH_lv_label) {
+  JH_gv_label = JH_lv_label;
+ }
+
+ public String getDescription() {
+  return JH_gv_description;
+ }
+
+ public void setDescription(String JH_lv_description) {
+  JH_gv_description = JH_lv_description;
+ }
+
+ public int getSortOrder() {
+  return JH_gv_sortOrder;
+ }
+
+ public void setSortOrder(int JH_lv_sortOrder) {
+  JH_gv_sortOrder = JH_lv_sortOrder;
+ }
+
+ public boolean isVisible() {
+  return JH_gv_visible;
+ }
+
+ public void setVisible(boolean JH_lv_visible) {
+  JH_gv_visible = JH_lv_visible;
+ }
 }

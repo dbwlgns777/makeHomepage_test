@@ -1,0 +1,12 @@
+{
+ "version": "0.2.0",
+ "configurations": [
+  {
+   "type": "java",
+   "name": "Run AppServer",
+   "request": "launch",
+   "mainClass": "com.testsite.homepage.AppServer",
+   "cwd": "${workspaceFolder}/backend"
+  }
+ ]
+}
