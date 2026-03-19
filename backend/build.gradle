@@ -1,0 +1,34 @@
+plugins {
+ id 'java'
+ id 'application'
+}
+
+java {
+ toolchain {
+  languageVersion = JavaLanguageVersion.of(17)
+ }
+}
+
+sourceSets {
+ main {
+  java {
+   srcDirs = ['src']
+  }
+ }
+}
+
+repositories {
+ mavenCentral()
+}
+
+dependencies {
+ implementation 'com.mysql:mysql-connector-j:8.4.0'
+}
+
+application {
+ mainClass = 'com.testsite.homepage.AppServer'
+}
+
+tasks.withType(JavaCompile).configureEach {
+ options.encoding = 'UTF-8'
+}
